@@ -6,8 +6,13 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import io.micrometer.core.instrument.MeterRegistry;
+import org.springframework.beans.factory.ObjectProvider;
 
-@AutoConfiguration(afterName = "org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration")
+@AutoConfiguration(afterName = {
+        "org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration",
+        "org.springframework.boot.actuate.autoconfigure.metrics.CompositeMeterRegistryAutoConfiguration"
+})
 @ConditionalOnProperty(prefix = "ratelimit", name = "enabled", havingValue = "true", matchIfMissing = true)
 @EnableConfigurationProperties(RateLimitProperties.class)
 public class RateLimitAutoConfiguration {
@@ -24,6 +29,17 @@ public class RateLimitAutoConfiguration {
                     new RedisRateLimiter(template, props.getKeyPrefix()),
                     new InMemoryRateLimiter(),
                     props.getOnFailure());
+        }
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(MeterRegistry.class)
+    @ConditionalOnBean(MeterRegistry.class)
+    static class MetricsConfiguration {
+        @Bean
+        @ConditionalOnMissingBean(RateLimitListener.class)
+        RateLimitListener micrometerRateLimitListener(MeterRegistry registry) {
+            return new MicrometerRateLimitListener(registry);
         }
     }
 
@@ -52,7 +68,8 @@ public class RateLimitAutoConfiguration {
 
     @Bean
     @ConditionalOnMissingBean
-    RateLimitAspect rateLimitAspect(RateLimiter limiter, KeyResolver keyResolver) {
-        return new RateLimitAspect(limiter, keyResolver);
+    RateLimitAspect rateLimitAspect(RateLimiter limiter, KeyResolver keyResolver,
+                                    ObjectProvider<RateLimitListener> listener) {
+        return new RateLimitAspect(limiter, keyResolver, listener.getIfAvailable());
     }
 }

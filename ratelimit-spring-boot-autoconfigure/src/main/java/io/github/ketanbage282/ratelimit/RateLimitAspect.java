@@ -10,10 +10,16 @@ public class RateLimitAspect {
 
     private final RateLimiter limiter;
     private final KeyResolver keyResolver;
+    private final RateLimitListener listener; // may be null
 
     public RateLimitAspect(RateLimiter limiter, KeyResolver keyResolver) {
+        this(limiter, keyResolver, null);
+    }
+
+    public RateLimitAspect(RateLimiter limiter, KeyResolver keyResolver, RateLimitListener listener) {
         this.limiter = limiter;
         this.keyResolver = keyResolver;
+        this.listener = listener;
     }
 
     @Around("@annotation(rateLimit)")
@@ -24,6 +30,10 @@ public class RateLimitAspect {
         RateLimitResult result = limiter.tryAcquire(
                 key, rateLimit.limit(), DurationParser.parse(rateLimit.window()));
 
+        if (listener != null) {
+            listener.onResult(method.getDeclaringClass().getSimpleName() + "." + method.getName(),
+                    result.allowed());
+        }
         if (!result.allowed()) {
             throw new RateLimitExceededException(result.retryAfterSeconds());
         }
