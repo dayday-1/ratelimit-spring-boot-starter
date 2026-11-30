@@ -20,7 +20,10 @@ public class RateLimitAutoConfiguration {
         @Bean
         @ConditionalOnMissingBean(RateLimiter.class)
         RateLimiter redisRateLimiter(StringRedisTemplate template, RateLimitProperties props) {
-            return new RedisRateLimiter(template, props.getKeyPrefix());
+            return new FallbackRateLimiter(
+                    new RedisRateLimiter(template, props.getKeyPrefix()),
+                    new InMemoryRateLimiter(),
+                    props.getOnFailure());
         }
     }
 
