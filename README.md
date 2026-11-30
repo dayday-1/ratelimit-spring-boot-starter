@@ -1,2 +1,75 @@
 # ratelimit-spring-boot-starter
-Open source project for resume practise purpose.
+
+Annotation-driven rate limiting for Spring Boot. Add the dependency, put `@RateLimit` on a method, and you get 429 responses, Redis-backed limits shared across instances, and Micrometer metrics.
+
+## Why this library?
+
+- **Annotation-first:** one line per endpoint, with SpEL keys such as `#userId`
+- **Distributed:** atomic Redis + Lua, so limits hold across many app instances
+- **Safe by default:** if Redis goes down, you choose fail-open, fail-closed or in-memory fallback
+- **Observable:** `ratelimit.requests` counter tagged by endpoint and result
+- **Small:** no custom servers, no heavy dependencies
+
+## Quick start
+
+```xml
+<dependency>
+  <groupId>io.github.ketanbage282</groupId>
+  <artifactId>ratelimit-spring-boot-starter</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+</dependency>
+```
+
+```java
+@RateLimit(key = "#userId", limit = 100, window = "1m")
+@GetMapping("/orders")
+public List<Order> orders(@RequestParam String userId) { ... }
+```
+
+When the limit is exceeded, the client gets:
+
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 27
+{"error":"rate_limit_exceeded","retryAfterSeconds":27}
+```
+
+## Configuration
+
+```yaml
+ratelimit:
+  enabled: true
+  backend: redis            # redis | memory
+  key-prefix: "rl:"
+  on-failure: fail-open     # fail-open | fail-closed | fallback-to-memory
+```
+
+Keep Redis timeouts short so failure handling kicks in quickly:
+
+```yaml
+spring.data.redis.connect-timeout: 1s
+spring.data.redis.timeout: 1s
+```
+
+## Metrics
+
+With Actuator on the classpath: `GET /actuator/metrics/ratelimit.requests`, tagged `endpoint` and `result` (`allowed` or `blocked`).
+
+## How it works
+
+`@RateLimit` → AOP aspect → `RateLimiter` (Redis Lua script, wrapped by a failure-handling decorator, with an in-memory implementation) → allowed, or 429 with `Retry-After`.
+
+## Limitations and roadmap
+
+- [ ] Sliding window algorithm (the fixed window allows bursts at window edges)
+- [ ] Eviction of old keys in the in-memory limiter
+- [ ] Global servlet filter option
+- [ ] Publish to Maven Central
+
+## Contributing
+
+Issues and PRs are welcome. Build with `mvn clean install`. The Redis tests need Docker.
+
+## License
+
+Apache-2.0
