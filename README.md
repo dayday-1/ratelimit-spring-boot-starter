@@ -115,3 +115,13 @@ Then add the dependency:
   <artifactId>ratelimit-spring-boot-starter</artifactId>
   <version>v0.1.0</version>
 </dependency>
+
+
+## Limitations and roadmap
+
+- [ ] Sliding window algorithm, because the fixed window allows bursts at window edges (#6)
+- [ ] Eviction of old keys in the in-memory limiter (#1)
+- [ ] Global servlet filter option (#8)
+- [ ] Publish to Maven Central
+
+Want to help? See the [good first issues](https://github.com/ketanbage282/ratelimit-spring-boot-starter/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the [help wanted issues](https://github.com/ketanbage282/ratelimit-spring-boot-starter/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22), and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
