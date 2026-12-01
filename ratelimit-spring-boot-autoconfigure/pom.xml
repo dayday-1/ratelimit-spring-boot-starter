@@ -5,7 +5,7 @@
     <parent>
         <groupId>io.github.ketanbage282</groupId>
         <artifactId>ratelimit-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.1.0</version>
     </parent>
 
     <artifactId>ratelimit-spring-boot-autoconfigure</artifactId>
