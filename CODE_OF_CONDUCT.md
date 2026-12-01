@@ -1,5 +1,5 @@
 # Contributor Covenant Code of Conduct
-
+By participating, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Our Pledge
 
 We as members, contributors, and leaders pledge to make participation in our
