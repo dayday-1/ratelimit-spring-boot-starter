@@ -1,5 +1,6 @@
 # ratelimit-spring-boot-starter
 [![CI](https://github.com/ketanbage282/ratelimit-spring-boot-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/ketanbage282/ratelimit-spring-boot-starter/actions/workflows/ci.yml)
+[![](https://jitpack.io/v/ketanbage282/ratelimit-spring-boot-starter.svg)](https://jitpack.io/#ketanbage282/ratelimit-spring-boot-starter)
 Annotation-driven rate limiting for Spring Boot. Add the dependency, put `@RateLimit` on a method, and you get 429 responses, Redis-backed limits shared across instances, and Micrometer metrics.
 
 ## Why this library?
@@ -95,3 +96,18 @@ Reproduce: `k6 run -e TARGET=limited bench/load-test.js`
 docker compose up --build
 curl -i "http://localhost:8080/hello?userId=ketan"   # 4th call within 30s returns 429
 ```
+
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
+<dependencies>
+  <dependency>
+    <groupId>com.github.ketanbage282.ratelimit-spring-boot-starter</groupId>
+    <artifactId>ratelimit-spring-boot-starter</artifactId>
+    <version>v0.1.0</version>
+  </dependency>
+</dependencies>
