@@ -1,5 +1,5 @@
 # ratelimit-spring-boot-starter
-
+[![CI](https://github.com/ketanbage282/ratelimit-spring-boot-starter/actions/workflows/ci.yml/badge.svg)](https://github.com/ketanbage282/ratelimit-spring-boot-starter/actions/workflows/ci.yml)
 Annotation-driven rate limiting for Spring Boot. Add the dependency, put `@RateLimit` on a method, and you get 429 responses, Redis-backed limits shared across instances, and Micrometer metrics.
 
 ## Why this library?
