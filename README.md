@@ -73,3 +73,18 @@ Issues and PRs are welcome. Build with `mvn clean install`. The Redis tests need
 ## License
 
 Apache-2.0
+
+## Benchmark
+
+50 concurrent users for 30s, with k6, the demo app and Redis 7 (Docker) all on one machine:
+<your CPU model, cores, RAM>, Windows 11, JDK <version>.
+
+| Endpoint | req/s | avg | p95 | p99 |
+|---|---|---|---|---|
+| Baseline (no limit) | ~20,200 | 2.19 ms | 5.79 ms | 10.86 ms |
+| `@RateLimit` (Redis) | ~10,800 | 4.27 ms | 7.50 ms | 11.97 ms |
+
+The limiter adds roughly 2 ms on average (about 1 ms at p99), which is one Redis round trip per request.
+Because the load generator, app and Redis share one machine, treat these as relative numbers, not absolute capacity.
+
+Reproduce: `k6 run -e TARGET=limited bench/load-test.js`

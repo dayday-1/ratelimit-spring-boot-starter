@@ -13,4 +13,14 @@ public class DemoController {
     public String hello(@RequestParam String userId) {
         return "Hello " + userId;
     }
+    @GetMapping("/baseline")
+    public String baseline(@RequestParam String userId) {
+        return "Hello " + userId;
+    }
+
+    @RateLimit(key = "#userId", limit = 1000000, window = "1m")
+    @GetMapping("/limited")
+    public String limited(@RequestParam String userId) {
+        return "Hello " + userId;
+    }
 }
