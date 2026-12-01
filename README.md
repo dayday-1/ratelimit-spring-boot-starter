@@ -101,21 +101,46 @@ curl -i "http://localhost:8080/hello?userId=ketan"   # 4th call within 30s retur
 
 Add the JitPack repository:
 
+```xml
 <repositories>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
 </repositories>
+```
 
 Then add the dependency:
-
+### Maven
+```xml
 <dependency>
-  <groupId>com.github.ketanbage282.ratelimit-spring-boot-starter</groupId>
-  <artifactId>ratelimit-spring-boot-starter</artifactId>
-  <version>v0.1.0</version>
+    <groupId>io.github.ketanbage282.ratelimit</groupId>
+    <artifactId>ratelimit-spring-boot-starter</artifactId>
+    <version>0.1.1-SNAPSHOT</version>
 </dependency>
+```
 
+### Gradle (Groovy)
+
+```groovy
+repositories {
+maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+implementation 'io.github.ketanbage282.ratelimit:ratelimit-spring-boot-starter:0.1.1-SNAPSHOT'
+}
+```
+### Gradle (Kotlin DSL)
+```kotlin
+repositories {
+    maven { url = uri("https://jitpack.io") }
+}
+
+dependencies {
+    implementation("io.github.ketanbage282.ratelimit:ratelimit-spring-boot-starter:0.1.1-SNAPSHOT")
+}
+```
 
 ## Limitations and roadmap
 
