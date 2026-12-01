@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: io.github.ketanbage282.ratelimit.RedisRateLimiterTest
 -------------------------------------------------------------------------------
-Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0.001 s -- in io.github.ketanbage282.ratelimit.RedisRateLimiterTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.490 s -- in io.github.ketanbage282.ratelimit.RedisRateLimiterTest
