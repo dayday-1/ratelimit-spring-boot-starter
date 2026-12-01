@@ -88,3 +88,10 @@ The limiter adds roughly 2 ms on average (about 1 ms at p99), which is one Redis
 Because the load generator, app and Redis share one machine, treat these as relative numbers, not absolute capacity.
 
 Reproduce: `k6 run -e TARGET=limited bench/load-test.js`
+
+## Try the demo
+
+```bash
+docker compose up --build
+curl -i "http://localhost:8080/hello?userId=ketan"   # 4th call within 30s returns 429
+```
