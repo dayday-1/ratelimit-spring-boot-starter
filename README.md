@@ -97,6 +97,10 @@ docker compose up --build
 curl -i "http://localhost:8080/hello?userId=ketan"   # 4th call within 30s returns 429
 ```
 
+## Installation
+
+Add the JitPack repository:
+
 <repositories>
   <repository>
     <id>jitpack.io</id>
@@ -104,10 +108,10 @@ curl -i "http://localhost:8080/hello?userId=ketan"   # 4th call within 30s retur
   </repository>
 </repositories>
 
-<dependencies>
-  <dependency>
-    <groupId>com.github.ketanbage282.ratelimit-spring-boot-starter</groupId>
-    <artifactId>ratelimit-spring-boot-starter</artifactId>
-    <version>v0.1.0</version>
-  </dependency>
-</dependencies>
+Then add the dependency:
+
+<dependency>
+  <groupId>com.github.ketanbage282.ratelimit-spring-boot-starter</groupId>
+  <artifactId>ratelimit-spring-boot-starter</artifactId>
+  <version>v0.1.0</version>
+</dependency>
