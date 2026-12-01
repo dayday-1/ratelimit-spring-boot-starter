@@ -11,7 +11,7 @@
 
     <groupId>io.github.ketanbage282</groupId>
     <artifactId>ratelimit-parent</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <properties>
@@ -24,4 +24,18 @@
         <module>ratelimit-spring-boot-starter</module>
         <module>examples/demo-app</module>
     </modules>
+    <dependencies>
+        <dependency>
+            <groupId>com.github.ketanbage282.ratelimit-spring-boot-starter</groupId>
+            <artifactId>ratelimit-spring-boot-starter</artifactId>
+            <version>v0.1.0</version>
+        </dependency>
+    </dependencies>
+
+    <repositories>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </repositories>
 </project>
