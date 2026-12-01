@@ -78,7 +78,7 @@ Apache-2.0
 ## Benchmark
 
 50 concurrent users for 30s, with k6, the demo app and Redis 7 (Docker) all on one machine:
-<your CPU model, cores, RAM>, Windows 11, JDK <version>.
+Intel Core i7-8750H (6 cores / 12 threads), 16 GB RAM, Windows 11, JDK 26.
 
 | Endpoint | req/s | avg | p95 | p99 |
 |---|---|---|---|---|
